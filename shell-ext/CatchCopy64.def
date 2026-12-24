@@ -1,0 +1,7 @@
+LIBRARY      "catchcopy64.dll"
+
+EXPORTS
+    DllGetClassObject
+    DllCanUnloadNow
+    DllRegisterServer
+    DllUnregisterServer

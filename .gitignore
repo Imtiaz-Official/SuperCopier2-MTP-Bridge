@@ -1,0 +1,10 @@
+dist/
+build/
+*.exe
+*.dll
+*.o
+*.obj
+*.log
+*.tmp
+.vs/
+.vscode/
