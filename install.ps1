@@ -31,10 +31,12 @@ Write-Host "Registered SC2ShellExt64_mtp.dll and startup entry for $MountPoint"
 if ($LaunchNow) {
     Stop-Process -Name mtp_drive -Force -ErrorAction SilentlyContinue
     Start-Sleep -Milliseconds 400
-    $tn = "LaunchMTPDrive_Install"
-    schtasks /Create /TN $tn /TR "`"$exe`" --mount $MountPoint" /SC ONCE /ST 23:59 /F | Out-Null
-    schtasks /Run /TN $tn | Out-Null
+    $res = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
+        CommandLine = "`"$exe`" --mount $MountPoint"
+    } -ErrorAction SilentlyContinue
+    if (-not $res -or $res.ReturnValue -ne 0) {
+        Start-Process -FilePath $exe -ArgumentList "--mount $MountPoint"
+    }
     Start-Sleep -Seconds 2
-    schtasks /Delete /TN $tn /F | Out-Null
     Write-Host "Started mtp_drive.exe on $MountPoint"
 }
